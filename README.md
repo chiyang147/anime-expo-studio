@@ -11,7 +11,7 @@
 |------|------|
 | `ziying-cosplay-poses`（姿态生成 Skill） | 角色资料自动检索 / 文设角色深度解析；成套连贯动作设计（全身 + 肢体拆解）；调用 Seedream 生成连贯组图；九宫格合成后处理 |
 | `expo-intel`（展会情报 Skill） | 展会信息 4 阶段流水线聚合（搜索→抓取→甄别→成书）；票务/阵容/舞台/限定周边风控甄别；生成结构化情报书 |
-| `expo-web`（展探·展会情报站） | 本地 Web 服务：展会情报浏览、订阅管理、更新检测、邮件通知；未配置 API Key 时内置 ChinaJoy 2026 演示数据，开箱即可体验 |
+| `expo-web`（展探·展会情报站） | 本地 Web 服务：展会情报浏览、订阅管理、更新检测、邮件通知； |
 | `email-automation-best`（邮件 Skill，第三方） | SMTP 邮件发送、批量发送、模板管理，为展探订阅通知提供发信能力 |
 
 ---
@@ -24,31 +24,17 @@
 |------|------|------|
 | [Node.js](https://nodejs.org/) | ≥ 18 | 运行 `expo-web` 与生图/九宫格脚本 |
 | [Python](https://www.python.org/) | ≥ 3.8 | 邮件自动化 `email_ops.py`（Windows 用 `python`，macOS/Linux 用 `python3`） |
-| 火山方舟 API Key | `ark-*` | 生图与真实情报聚合（可选，未配置则 Web 站使用内置演示数据） |
+| 火山方舟 API Key | `ark-*` | 生图与真实情报聚合 |
 
-### 1. 启动展探 Web 站（最快体验方式）
 
-```bash
-# 若 expo-web 缺少依赖（仓库已内置时可直接跳过）
-npm install --prefix expo-web
-
-# 启动（默认端口 3001）
-node expo-web/server.js
-# 或通过根脚本
-npm start
-```
-
-浏览器打开 <http://localhost:3001> 即可体验：展会情报浏览、订阅管理、更新检测与邮件通知测试。
-未配置 `ARK_API_KEY` 时，展会查询会返回内置的 ChinaJoy 2026 演示数据。
-
-### 2. 在 Agent 平台中使用 Skill
+### 1. 在 Agent 平台中使用 Skill
 
 将 `.trae/skills/` 复制到你的 Agent 平台 Skills 目录（Trae / OpenClaw / Claude Code 等兼容 Skill 的宿主），即可通过自然语言触发：
 
 - **出片**：`为《原神》神里绫华设计 4 个漫展出片姿势` → 触发 `ziying-cosplay-poses`
 - **逛展**：`查一下 ChinaJoy 2026 的票务和阵容，帮忙甄别风险` → 触发 `expo-intel`
 
-`ziying-cosplay-poses` 的九宫格后处理依赖 [sharp](https://sharp.pixelplumbing.com/)（原生二进制，按平台安装）：
+
 
 ```bash
 npm install --prefix .trae/skills/ziying-cosplay-poses/scripts
