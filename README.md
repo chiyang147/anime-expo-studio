@@ -16,45 +16,6 @@
 
 ---
 
-## 📁 目录结构
-
-```
-anime-expo-studio/
-├── .trae/skills/                        # Agent Skills（Trae 兼容目录结构）
-│   ├── ziying-cosplay-poses/            # ★ 自研：姿影姿态生成 Skill
-│   │   ├── SKILL.md                     #   Skill 定义与完整工作流
-│   │   └── scripts/
-│   │       ├── overlay-grid.js          #   九宫格合成脚本（依赖 sharp）
-│   │       └── package.json
-│   ├── expo-intel/                      # ★ 自研：展会情报 Skill
-│   │   ├── SKILL.md
-│   │   ├── data/                        #   情报书归档目录（运行时生成）
-│   │   └── scripts/                     #   流水线脚本预留目录
-│   ├── byted-ark-seedream-skill/        # 第三方：火山方舟 Seedream 生图 Skill（MIT）
-│   │   ├── SKILL.md
-│   │   └── scripts/generate.js          #   文生图/连贯组图/图生图
-│   └── @user_176cb31c/
-│       └── email-automation-best/       # 第三方：邮件自动化 Skill
-│           ├── SKILL.md
-│           └── scripts/email_ops.py     #   纯 stdlib 实现，SMTP 配置存于用户主目录
-├── expo-web/                            # ★ 展探·展会情报购票站（Express 单页应用）
-│   ├── server.js                        #   后端入口（端口 3001）
-│   ├── app.js / index.html / style.css  #   前端页面与逻辑
-│   ├── services/expo-service.js         #   情报聚合 + 订阅管理服务
-│   ├── data/subscriptions.json          #   订阅数据（运行时写入）
-│   └── package.json                     #   express + cors
-├── node_modules/                        # 根依赖（nodemailer，保留备用）
-├── package.json                         # 根工作区脚本
-├── LICENSE                              # MIT License
-└── .gitignore
-```
-
-> `.trae/skills` 沿用 Trae IDE 的 Skill 目录约定；`expo-web/server.js` 通过相对路径
-> `../.trae/skills/@user_176cb31c/email-automation-best/scripts/email_ops.py` 调用邮件能力，
-> 因此整个仓库需保持目录相对结构一致。
-
----
-
 ## 🚀 快速开始
 
 ### 前置要求
@@ -168,19 +129,6 @@ python .trae/skills/@user_176cb31c/email-automation-best/scripts/email_ops.py se
 - **生图**：火山方舟 Seedream（文生图 / 连贯组图 / 图生图）
 - **图像处理**：sharp（九宫格合成）
 - **邮件**：Python stdlib `smtplib`（可选 jinja2 模板）
-
----
-
-## ❓ 常见问题
-
-**Q：没有 ARK_API_KEY 能跑起来吗？**
-A：能。展探站内置 ChinaJoy 2026 演示数据，生图 Skill 需要在 Agent 平台中配置火山方舟 Agent Plan 的 API Key（生图/语言模型共用）。
-
-**Q：node_modules 是仓库内自带的吗？**
-A：`expo-web/node_modules` 与根 `node_modules` 已随包提供，便于开箱即用；但 `.gitignore` 已忽略它们，建议正式发布前执行 `npm install` 重新生成。`ziying-cosplay-poses/scripts/node_modules`（sharp）为平台相关原生二进制，未随包提供，请按上文执行 `npm install`。
-
-**Q：Skill 里的生图命令为什么是相对路径？**
-A：所有命令均基于仓库根目录的相对路径（`.trae/skills/...`），不依赖机器特定绝对路径，可整仓迁移。
 
 ---
 
