@@ -1,13 +1,7 @@
-# 姿影 Agent（Ziying Agent）
-
-> 基于角色人设的 Cosplay 专业出片动作智能生成助手 —— **Agent Skills + Web 一站式开源实现**
-
-「姿影」是一套以 **Agent Skill** 为核心、**Web 服务**为入口的一站式智能体应用：
+一套以 **Agent Skill** 为核心、**Web 服务**为入口的一站式智能体应用：
 
 - **出片**：输入任意 Cosplay 角色（成熟 IP 或小说原创角色），自动生成「成套连贯动作 + 全肢体拆解 + 连贯组图」的出片方案；
 - **逛展**：展会情报聚合与购票风控甄别，并可与出片能力联动（查询展位、蹲阵容、订阅更新邮件通知）。
-
-两套自研 Skill 与 Web 前端复用**同一把火山方舟 `ARK_API_KEY`**，架构简洁、易于二次开发。
 
 ---
 
@@ -195,5 +189,3 @@ A：所有命令均基于仓库根目录的相对路径（`.trae/skills/...`）�
 - 本项目自研部分基于 **MIT License** 开源（见 [LICENSE](LICENSE)）
 - 生图 Skill 来源于 [volcengine/agentplan](https://github.com/volcengine/agentplan)（MIT），版本 v3.0.0
 - 邮件自动化 Skill 为第三方开源 Skill，遵循其自身协议
-
-> ⚠️ 免责声明：展探站内置的 ChinaJoy 2026 数据为**演示快照**，最终请以展会官方公告为准；请务必从官方渠道购票，警惕黄牛票务与虚假信息。
