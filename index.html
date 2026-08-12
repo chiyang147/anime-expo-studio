@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>展探 · 智能展会购票情报站</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-icon">🎫</span>
+      <div>
+        <h1>展探 · 智能展会购票情报站</h1>
+        <p>聚合票务、甄别真伪、订阅更新，安全购票一站完成</p>
+      </div>
+    </div>
+    <a class="ziying-link" href="http://localhost:3000" target="_blank" rel="noopener">📸 去姿影出片</a>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <section class="card">
+        <h2>🔥 热门展会</h2>
+        <div id="quick-list" class="quick-list"></div>
+      </section>
+
+      <section class="card">
+        <h2>🔍 查询展会</h2>
+        <label>展会名称 *</label>
+        <input id="expo-name" placeholder="如 ChinaJoy / BW / CP30" />
+        <div class="two-col">
+          <div>
+            <label>年份</label>
+            <select id="expo-year"><option>2026</option><option>2025</option><option>2027</option></select>
+          </div>
+          <div>
+            <label>城市</label>
+            <input id="expo-city" placeholder="上海" />
+          </div>
+        </div>
+        <label class="check-row"><input type="checkbox" data-focus="tickets" checked> 票务信息</label>
+        <label class="check-row"><input type="checkbox" data-focus="vendors" checked> 厂商/IP</label>
+        <label class="check-row"><input type="checkbox" data-focus="stage" checked> 舞台嘉宾</label>
+        <label class="check-row"><input type="checkbox" data-focus="goods" checked> 限定周边</label>
+        <button id="query-btn" class="primary-btn" onclick="queryExpo()">🔍 聚合情报</button>
+      </section>
+
+      <section class="card">
+        <h2>📬 订阅邮箱提醒</h2>
+        <input id="sub-email" type="email" placeholder="your@example.com" />
+        <button class="secondary-btn" onclick="subscribeCurrent()">订阅当前展会</button>
+        <div id="sub-list" class="sub-list"></div>
+        <p class="form-hint" style="margin-top:10px;color:#888;font-size:12px">订阅后，开票、阵容、舞台更新将通过系统邮箱自动推送到你填写的邮箱。</p>
+      </section>
+    </aside>
+
+    <section class="content">
+      <div id="welcome" class="welcome">
+        <div class="welcome-icon">🎪</div>
+        <h2>欢迎使用展探</h2>
+        <p>点击左侧热门展会，查看票价、官方购票渠道、退款规则、参展IP和风险预警。</p>
+        <button class="primary-btn" onclick="loadDemo('chinajoy')">查看 ChinaJoy 2026 示例</button>
+      </div>
+
+      <div id="expo-view" class="hidden">
+        <div id="summary" class="summary-card"></div>
+        <div id="alerts"></div>
+        <nav class="tabs">
+          <button class="tab active" data-tab="tickets" onclick="switchTab('tickets')">🎟️ 购票</button>
+          <button class="tab" data-tab="vendors" onclick="switchTab('vendors')">🎮 阵容</button>
+          <button class="tab" data-tab="stage" onclick="switchTab('stage')">🎤 舞台</button>
+          <button class="tab" data-tab="goods" onclick="switchTab('goods')">🛍️ 周边</button>
+          <button class="tab" data-tab="photo" onclick="switchTab('photo')">📸 出片联动</button>
+        </nav>
+        <div id="panel-tickets" class="panel active"></div>
+        <div id="panel-vendors" class="panel"></div>
+        <div id="panel-stage" class="panel"></div>
+        <div id="panel-goods" class="panel"></div>
+        <div id="panel-photo" class="panel"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">展探 Intel · 信息仅供参考，购票与参展请以官方公告为准</footer>
+  <script src="app.js"></script>
+</body>
+</html>

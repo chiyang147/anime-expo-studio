@@ -1,13 +1,14 @@
 {
-  "name": "ziying-agent",
+  "name": "expo-web",
   "version": "1.0.0",
-  "description": "姿影 Agent —— 基于角色人设的 Cosplay 专业出片动作智能生成助手（Agent Skills + Web 一站式服务）",
-  "private": true,
+  "description": "展探 · 智能展会购票情报站",
+  "main": "server.js",
   "scripts": {
-    "start": "node expo-web/server.js",
-    "install:all": "npm install --prefix expo-web && npm install --prefix .trae/skills/ziying-cosplay-poses/scripts"
+    "start": "node server.js",
+    "dev": "node server.js"
   },
   "dependencies": {
-    "nodemailer": "^9.0.5"
+    "cors": "^2.8.6",
+    "express": "^4.18.2"
   }
 }
